@@ -1,12 +1,18 @@
-const prices = [12, 5, 30, 8];
-const budget = 40;
+function collectBargains(prices, maxPrice) {
+  const bargains = [];
 
-let total = 55;
-while (total > budget) {
-  const removed = prices.pop();
-  console.log("Removed", removed);
-  total = total - removed;
+  for (const price of prices) {
+    if (price <= maxPrice) {
+      bargains.push(price);
+    }
+  }
+
+  return bargains;
 }
 
-console.log(prices); // [ 12, 5 ]
-console.log(total); // 17
+const prices = [12, 5, 30, 8];
+console.log(collectBargains(prices, 10));
+console.log(collectBargains(prices, 12));
+console.log(collectBargains(prices, 4));
+console.log(collectBargains([], 10));
+console.log(prices);
