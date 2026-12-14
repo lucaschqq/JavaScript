@@ -1,13 +1,12 @@
 function collectBargains(prices, maxPrice) {
-  const bargains = [];
+  let result = [];
 
-  for (const price of prices) {
-    if (price <= maxPrice) {
-      bargains.push(price);
-    }
+ for (let index = 0; index < prices.length; index ++) {
+  if (prices [index] <= maxPrice) {
+    result.push(prices[index])
   }
-
-  return bargains;
+ }
+ return result
 }
 
 const prices = [12, 5, 30, 8];
